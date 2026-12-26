@@ -1,0 +1,1464 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NWGEL CHURCH BUDAJHARAN — Blog & Sangati</title>
+  <!-- Circular Church Emblem Favicon -->
+  <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='64' cy='64' r='60'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='63' fill='%231E2D3D' stroke='%23B58B47' stroke-width='4'/%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='128' height='128' fill='%232B5BA8'/%3E%3Cpolygon points='64,14 84,48 44,48' fill='%23F7F5F0'/%3E%3Crect x='30' y='48' width='68' height='62' fill='%23F7F5F0'/%3E%3Crect x='62' y='4' width='4' height='14' fill='%23B84233'/%3E%3Crect x='58' y='8' width='12' height='3.5' fill='%23B84233'/%3E%3Crect x='62' y='20' width='4' height='12' fill='%23B84233'/%3E%3Crect x='58' y='23' width='12' height='3' fill='%23B84233'/%3E%3Crect x='38' y='46' width='52' height='4' fill='%23B84233'/%3E%3Crect x='26' y='64' width='76' height='5' fill='%23B84233'/%3E%3Crect x='38' y='46' width='5' height='22' fill='%23C95142'/%3E%3Crect x='85' y='46' width='5' height='22' fill='%23C95142'/%3E%3Crect x='32' y='69' width='5' height='41' fill='%23C95142'/%3E%3Crect x='50' y='69' width='5' height='41' fill='%23C95142'/%3E%3Crect x='73' y='69' width='5' height='41' fill='%23C95142'/%3E%3Crect x='91' y='69' width='5' height='41' fill='%23C95142'/%3E%3Crect x='56' y='86' width='16' height='24' fill='%231643B8'/%3E%3Cpolygon points='54,54 58,40 62,54' fill='%231D4ED8'/%3E%3Cpolygon points='66,54 70,40 74,54' fill='%231D4ED8'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Google Fonts: Lora (serif headings) & Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            navy: {
+              DEFAULT: '#1E2D3D',
+              dark: '#141F2B',
+              light: '#2A3E53',
+            },
+            gold: {
+              DEFAULT: '#B58B47',
+              light: '#D4B070',
+              soft: '#F4ECDD',
+            },
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E2D3D;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-serif-heading {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #141F2B 0%, #1E2D3D 55%, #273A4E 100%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9B99B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B58B47;
+    }
+    /* Line clamp fallback */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+    /* Modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(20, 31, 43, 0.65);
+      backdrop-filter: blur(4px);
+    }
+    /* Church Photo Logo Frame */
+    .church-logo-img {
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .church-logo-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #2B5BA8;
+    }
+    .church-logo-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold-soft selection:text-navy">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E0D2] shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo & Title -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="church-logo-frame w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-sm border-2 border-gold/70 group-hover:border-gold transition-colors shrink-0">
+            <img src="d4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png" alt="NWGEL CHURCH BUDAJHARAN Logo" class="church-logo-img w-full h-full" data-church-logo="true" onerror="handleChurchLogoError(this)" />
+            <div class="church-logo-fallback" data-church-fallback="true"></div>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif-heading font-bold text-base sm:text-lg text-navy block tracking-tight">NWGEL CHURCH</span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-gold block">BUDAJHARAN</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <a href="#home" class="px-3 py-2 text-sm font-medium text-navy/80 hover:text-navy hover:bg-ivory rounded-lg transition-colors">Home</a>
+          <a href="#about" class="px-3 py-2 text-sm font-medium text-navy/80 hover:text-navy hover:bg-ivory rounded-lg transition-colors">About</a>
+          <a href="#blog" class="px-3 py-2 text-sm font-medium text-navy/80 hover:text-navy hover:bg-ivory rounded-lg transition-colors">Blog</a>
+          <a href="#schedule" class="px-3 py-2 text-sm font-medium text-navy/80 hover:text-navy hover:bg-ivory rounded-lg transition-colors">Schedule</a>
+          <a href="#contact" class="px-3 py-2 text-sm font-medium text-navy/80 hover:text-navy hover:bg-ivory rounded-lg transition-colors">Contact</a>
+          <button type="button" onclick="openComposerModal()" class="ml-2 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-navy text-white hover:bg-navy-light transition-colors shadow-sm">
+            <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Naya Post
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-xl text-navy hover:bg-ivory focus:outline-none focus:ring-2 focus:ring-gold/50" aria-label="Toggle Menu" aria-expanded="false">
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-[#E8E0D2] px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-ivory">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-ivory">About</a>
+      <a href="#blog" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-ivory">Blog</a>
+      <a href="#schedule" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-ivory">Schedule</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-ivory">Contact</a>
+      <div class="pt-2">
+        <button type="button" onclick="closeMobileMenu(); openComposerModal();" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl bg-navy text-white hover:bg-navy-light transition-colors">
+          <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Naya Post Likhein
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero-bg relative overflow-hidden text-white">
+      <!-- Subtle Light Rays & Cross SVG Pattern -->
+      <div class="absolute inset-0 pointer-events-none opacity-20">
+        <svg class="w-full h-full" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <radialGradient id="rayGlow" cx="50%" cy="20%" r="65%">
+              <stop offset="0%" stop-color="#D4B070" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#1E2D3D" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="500" fill="url(#rayGlow)" />
+          <g stroke="#D4B070" stroke-width="1" stroke-opacity="0.35">
+            <line x1="600" y1="-20" x2="200" y2="520" />
+            <line x1="600" y1="-20" x2="400" y2="520" />
+            <line x1="600" y1="-20" x2="600" y2="520" />
+            <line x1="600" y1="-20" x2="800" y2="520" />
+            <line x1="600" y1="-20" x2="1000" y2="520" />
+          </g>
+          <g stroke="#D4B070" stroke-width="1.5" stroke-opacity="0.3">
+            <path d="M110 95v36M96 109h28" />
+            <path d="M1080 120v44M1063 137h34" />
+            <circle cx="600" cy="110" r="140" stroke-dasharray="4 6" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center">
+        <!-- Prominent Circular Hero Church Emblem -->
+        <div class="flex justify-center mb-7">
+          <div class="p-2 rounded-full border border-gold/50 bg-white/5 backdrop-blur-sm shadow-2xl shadow-black/30">
+            <div class="church-logo-frame w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 rounded-full border-[3px] border-gold-light shadow-inner">
+              <img src="d4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png" alt="NWGEL CHURCH BUDAJHARAN Emblem" class="church-logo-img w-full h-full" data-church-logo="true" onerror="handleChurchLogoError(this)" />
+              <div class="church-logo-fallback" data-church-fallback="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium mb-5 backdrop-blur-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>
+          Official CHURCH Blog &amp; Digital Sangati
+        </div>
+
+        <h1 class="font-serif-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+          NWGEL CHURCH <span class="text-gold-light">BUDAJHARAN</span>
+        </h1>
+
+        <p class="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
+          Vishwas, Prarthana aur Sangati ka Digital Kendra — Hamare CHURCH se jude lekh, sandesh aur update ek jagah.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <a href="#blog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold hover:bg-[#A17A3A] text-white font-semibold text-sm sm:text-base shadow-lg shadow-black/20 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Blog Padhein
+          </a>
+          <button type="button" onclick="openComposerModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+            <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Naya Post Likhein
+          </button>
+        </div>
+      </div>
+
+      <!-- Gentle wave divider -->
+      <div class="leading-none -mb-px">
+        <svg class="w-full h-8 sm:h-12 text-ivory" viewBox="0 0 1440 60" fill="currentColor" preserveAspectRatio="none">
+          <path d="M0,32 C360,64 1080,0 1440,32 L1440,60 L0,60 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. About Section ("Hamare Baare Mein") -->
+    <section id="about" class="py-16 sm:py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12">
+          <!-- Framed Church Photo / Emblem Card -->
+          <div class="lg:col-span-5">
+            <div class="p-2 bg-white rounded-3xl border border-[#E8E0D2] shadow-md">
+              <div class="church-logo-frame w-full aspect-[4/3] rounded-2xl border border-gold/30">
+                <img src="d4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png" alt="NWGEL CHURCH BUDAJHARAN Building" class="church-logo-img w-full h-full" data-church-logo="true" onerror="handleChurchLogoError(this)" />
+                <div class="church-logo-fallback" data-church-fallback="true"></div>
+              </div>
+              <div class="px-3 py-2.5 text-center">
+                <p class="font-serif-heading text-sm font-bold text-navy">NWGEL CHURCH BUDAJHARAN</p>
+                <p class="text-[11px] text-gold font-semibold uppercase tracking-widest">Vishwas &bull; Prarthana &bull; Sangati</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Text -->
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Hamare Baare Mein</span>
+            <h2 class="mt-2 font-serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-snug">
+              Vishwas, Prem aur Seva ka Ek Parivar
+            </h2>
+            <div class="w-14 h-1 bg-gold rounded-full mt-4 mb-5"></div>
+            <p class="text-navy/80 text-base leading-relaxed mb-4">
+              Yeh digital blog <strong>NWGEL CHURCH BUDAJHARAN</strong> ke vishwas, aradhana, samajik seva aur CHURCH ki mahatvapurna jankari sabhi sadasyon aur shubhchintakon ke saath share karne ke liye banaya gaya hai.
+            </p>
+            <p class="text-navy/75 text-base leading-relaxed">
+              Yahan aap apne Blogger lekh, dainik prarthana vichar, karyakram ki suchna aur CHURCH se judi yaadein aasani se likh, padh aur update kar sakte hain.
+            </p>
+          </div>
+        </div>
+
+        <!-- Highlight Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-[#E8E0D2] shadow-sm hover:shadow-md hover:border-gold/50 transition-all flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-gold-soft text-gold flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M10 4h4"/>
+                  <path d="M5 21V11l7-5 7 5v10"/>
+                  <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+                </svg>
+              </div>
+              <h3 class="font-serif-heading font-bold text-lg text-navy mb-1.5">Raviwar Aradhana</h3>
+              <p class="text-xs font-medium uppercase tracking-wider text-gold mb-2">Weekly Worship</p>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Har saptah ek saath stuti, geet aur vachan ke dwara Ishwar ki aradhana.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-[#E8E0D2] shadow-sm hover:shadow-md hover:border-gold/50 transition-all flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-[#EAF0F6] text-navy flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>
+                </svg>
+              </div>
+              <h3 class="font-serif-heading font-bold text-lg text-navy mb-1.5">Prarthana Sangati</h3>
+              <p class="text-xs font-medium uppercase tracking-wider text-gold mb-2">Prayer Fellowship</p>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Parivaron, samaj aur sabhi zarooratmandon ke liye ekjut hokar prarthana.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-[#E8E0D2] shadow-sm hover:shadow-md hover:border-gold/50 transition-all flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-gold-soft text-gold flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3 class="font-serif-heading font-bold text-lg text-navy mb-1.5">Samaj &amp; Yuva</h3>
+              <p class="text-xs font-medium uppercase tracking-wider text-gold mb-2">Youth &amp; Community</p>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Yuvaon, mahilaon aur bachchon ke aatmik vikas aur sahyog ke liye sangati.
+              </p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Blog Posts Section (Main Highlight) -->
+    <section id="blog" class="py-16 sm:py-20 lg:py-24 bg-[#F3EEE4]/70 border-y border-[#E8E0D2]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">CHURCH Lekh &amp; Updates</span>
+            <h2 class="mt-2 font-serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-navy">Hamara Blog</h2>
+            <p class="mt-2 text-sm sm:text-base text-navy/75 max-w-xl">
+              Niche diye gaye posts sample template hain — aap inhe padh sakte hain, edit kar sakte hain, ya naya post jod sakte hain.
+            </p>
+          </div>
+          <button type="button" onclick="openComposerModal()" class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors shadow-sm">
+            <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Naya Post Likhein
+          </button>
+        </div>
+
+        <!-- Search & Category Filter Toolbar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8E0D2] shadow-sm mb-8 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-navy/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="blogSearchInput" type="search" placeholder="Title ya content se post dhoondhein..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all" />
+            </div>
+            <div id="postCountBadge" class="text-xs font-semibold text-navy/70 bg-ivory px-3.5 py-2 rounded-xl border border-[#E8E0D2] whitespace-nowrap self-start sm:self-auto">
+              4 Posts
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div id="categoryFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Blog Categories">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Blog Posts Grid -->
+        <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyBlogState" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-[#D5C9B5]">
+          <div class="w-12 h-12 rounded-full bg-gold-soft text-gold mx-auto flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 class="font-serif-heading text-lg font-bold text-navy">Koi post nahi mila</h3>
+          <p class="text-sm text-navy/70 mt-1 mb-4">Dusra shabd try karein ya "Sabhi" category select karein.</p>
+          <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-medium hover:bg-navy-light transition-colors">
+            Filter Reset Karein
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Aradhana & Karyakram Schedule -->
+    <section id="schedule" class="py-16 sm:py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Karyakram &amp; Samay</span>
+          <h2 class="mt-2 font-serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-navy">Aradhana Samay</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-navy/75">
+            Sabhi sadasyon aur parivaron ka hardik swagat hai. <span class="text-gold font-medium">(Sample — Edit Settings se badlein)</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Sunday Worship -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E8E0D2] shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gold"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-gold-soft text-gold text-xs font-semibold">Har Raviwar</span>
+              <svg class="w-5 h-5 text-navy/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="font-serif-heading text-xl font-bold text-navy mb-2">Sunday Worship Service</h3>
+            <p id="scheduleSundayTime" class="text-lg font-semibold text-gold mb-2">Subah 10:00 Baje</p>
+            <p class="text-sm text-navy/70 leading-relaxed mb-3">
+              Mukhya aradhana, geet, stuti aur vachan ki sabha.
+            </p>
+            <span class="text-[11px] font-medium text-navy/50 italic">(Sample — Edit Settings se badlein)</span>
+          </div>
+
+          <!-- Bible Study / Prayer Meeting -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E8E0D2] shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-navy"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#EAF0F6] text-navy text-xs font-semibold">Saptahik</span>
+              <svg class="w-5 h-5 text-navy/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 class="font-serif-heading text-xl font-bold text-navy mb-2">Bible Study / Prayer Meeting</h3>
+            <p class="text-lg font-semibold text-navy mb-2">Shaam ka Samay</p>
+            <p class="text-sm text-navy/70 leading-relaxed mb-3">
+              Vachan adhyayan aur milkar prarthana karne ki sangati.
+            </p>
+            <span class="text-[11px] font-medium text-navy/50 italic">(Sample — Edit Settings se badlein)</span>
+          </div>
+
+          <!-- Youth Fellowship -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E8E0D2] shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gold"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-gold-soft text-gold text-xs font-semibold">Yuva Sangati</span>
+              <svg class="w-5 h-5 text-navy/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="font-serif-heading text-xl font-bold text-navy mb-2">Youth Fellowship</h3>
+            <p class="text-lg font-semibold text-gold mb-2">Nirdharit Samay par</p>
+            <p class="text-sm text-navy/70 leading-relaxed mb-3">
+              Yuvaon ke liye charcha, geet, aur seva karyakram ki baithak.
+            </p>
+            <span class="text-[11px] font-medium text-navy/50 italic">(Sample — Edit Settings se badlein)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Prarthana Nivedan & Contact Section -->
+    <section id="contact" class="py-16 sm:py-20 lg:py-24 bg-[#F3EEE4]/70 border-t border-[#E8E0D2]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Humse Judein</span>
+          <h2 class="mt-2 font-serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-navy">Prarthana Nivedan &amp; Sampark</h2>
+          <p class="mt-2 text-sm sm:text-base text-navy/75">
+            Apna prarthana nivedan ya sandesh niche likhein. Aapke browser mein surakshit roop se note ho jayega.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Side: Prayer Request / Message Form -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-[#E8E0D2] shadow-sm">
+            <h3 class="font-serif-heading text-xl font-bold text-navy mb-1">Prarthana Nivedan / Sandesh Bhejein</h3>
+            <p class="text-sm text-navy/65 mb-6">Aapka naam aur sandesh yahan darj karein.</p>
+
+            <form id="prayerForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prayerName" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Naam *</label>
+                  <input id="prayerName" type="text" required placeholder="Aapka shubh naam" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+                </div>
+                <div>
+                  <label for="prayerContact" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Email / Phone (Optional)</label>
+                  <input id="prayerContact" type="text" placeholder="Sampark jankari (optional)" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+                </div>
+              </div>
+              <div>
+                <label for="prayerMessage" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Sandesh / Prarthana Nivedan *</label>
+                <textarea id="prayerMessage" rows="4" required placeholder="Apna prarthana nivedan ya sujhav yahan likhein..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors shadow-sm">
+                <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Nivedan Submit Karein
+              </button>
+            </form>
+
+            <!-- Locally submitted prayer notes list -->
+            <div id="prayerHistoryWrapper" class="mt-8 pt-6 border-t border-[#E8E0D2] hidden">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-navy/70">Aapke Dwara Darj kiye Gaye Nivedan (Local)</h4>
+                <button type="button" onclick="clearPrayerHistory()" class="text-xs text-red-700 hover:underline font-medium">Clear All</button>
+              </div>
+              <div id="prayerHistoryList" class="space-y-2.5 max-h-52 overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Church Blog Info & Blogger Link Card -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden flex-1">
+              <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-gold/10 pointer-events-none"></div>
+
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-medium mb-4">
+                Blogger Integration
+              </div>
+              <h3 class="font-serif-heading text-2xl font-bold mb-2">CHURCH Blog Jankari</h3>
+              <p class="text-sm text-white/75 leading-relaxed mb-6">
+                Apne Google Blogger site ka URL aur CHURCH ki jankari yahan jod sakte hain taaki sabhi pathak seedhe aapke Blogger page par ja sakein.
+              </p>
+
+              <div class="space-y-4 text-sm border-t border-white/15 pt-5 mb-6">
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold-light mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <div>
+                    <span class="block text-xs text-white/55 uppercase tracking-wider">CHURCH Naam</span>
+                    <span class="font-medium text-white">NWGEL CHURCH BUDAJHARAN</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold-light mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <div>
+                    <span class="block text-xs text-white/55 uppercase tracking-wider">Pata / Address</span>
+                    <span id="infoAddress" class="font-medium text-white/90">Settings se apna address jodein</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold-light mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <div>
+                    <span class="block text-xs text-white/55 uppercase tracking-wider">Contact Email</span>
+                    <span id="infoEmail" class="font-medium text-white/90">Settings se email jodein</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold-light mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <div>
+                    <span class="block text-xs text-white/55 uppercase tracking-wider">Blogger URL</span>
+                    <span id="infoBloggerUrl" class="font-medium text-white/90 break-all">Abhi add nahi kiya gaya</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="openBloggerBlog()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-[#A17A3A] text-white text-sm font-semibold transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Blogger Blog Kholein
+                </button>
+                <button type="button" onclick="openSettingsModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition-colors">
+                  <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+                  Blog Settings Edit Karein
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="bg-navy-dark text-white/80 py-10 border-t border-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5 text-center md:text-left">
+          <div class="church-logo-frame w-12 h-12 rounded-full border-2 border-gold/70 shadow-sm shrink-0">
+            <img src="d4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png" alt="NWGEL CHURCH BUDAJHARAN Logo" class="church-logo-img w-full h-full" data-church-logo="true" onerror="handleChurchLogoError(this)" />
+            <div class="church-logo-fallback" data-church-fallback="true"></div>
+          </div>
+          <div>
+            <p class="font-serif-heading font-bold text-white text-base">NWGEL CHURCH BUDAJHARAN</p>
+            <p class="text-xs text-white/60">Blogger content ke saath jodkar ya apne pasand ke posts yahan add karke istemal karein.</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-medium">
+          <a href="#home" class="hover:text-gold-light transition-colors">Home</a>
+          <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+          <a href="#blog" class="hover:text-gold-light transition-colors">Blog</a>
+          <a href="#schedule" class="hover:text-gold-light transition-colors">Schedule</a>
+          <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Article Reading Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-[#E8E0D2]">
+      <!-- Decorative Modal Header Banner -->
+      <div id="readerBanner" class="h-32 sm:h-40 relative flex items-end p-6 text-white shrink-0">
+        <button type="button" onclick="closeReaderModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="relative z-10 flex flex-wrap items-center gap-2">
+          <span id="readerCategory" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-xs font-semibold"></span>
+          <span id="readerTemplateBadge" class="px-2.5 py-1 rounded-full bg-gold/90 text-white text-[11px] font-semibold hidden">Sample Template</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+        <h2 id="readerTitle" class="font-serif-heading text-2xl sm:text-3xl font-bold text-navy leading-snug mb-3"></h2>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-navy/60 mb-6 pb-4 border-b border-[#E8E0D2]">
+          <span id="readerDate"></span>
+          <span>&bull;</span>
+          <span id="readerAuthor"></span>
+        </div>
+        <div id="readerContent" class="text-navy/85 text-base leading-relaxed space-y-4 whitespace-pre-line"></div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-6 py-4 bg-ivory border-t border-[#E8E0D2] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" id="readerEditBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#D8CCB8] text-navy text-sm font-semibold hover:border-gold hover:text-gold transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Edit Karein
+          </button>
+          <button type="button" id="readerDeleteBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold hover:bg-red-100 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            Delete
+          </button>
+        </div>
+        <button type="button" onclick="closeReaderModal()" class="px-5 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
+          Band Karein
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Composer (Add / Edit Post) Modal -->
+  <div id="composerModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="composerModalHeading">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-[#E8E0D2]">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between shrink-0">
+        <h3 id="composerModalHeading" class="font-serif-heading text-lg font-bold">Naya Blog Post Likhein</h3>
+        <button type="button" onclick="closeComposerModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form id="postForm" class="p-6 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="editPostId" value="" />
+        <div>
+          <label for="postTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Post Title *</label>
+          <input id="postTitleInput" type="text" required placeholder="Jaise: Raviwar Prarthana Sabha ka Sandesh" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="postCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Category *</label>
+            <select id="postCategoryInput" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold">
+              <option value="CHURCH ke Baare Mein">CHURCH ke Baare Mein</option>
+              <option value="Sandesh">Sandesh</option>
+              <option value="Karyakram">Karyakram</option>
+              <option value="Sangati">Sangati</option>
+            </select>
+          </div>
+          <div>
+            <label for="postAuthorInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Lekhak (Author)</label>
+            <input id="postAuthorInput" type="text" placeholder="Jaise: CHURCH Blog Team" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="postContentInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Post Content *</label>
+          <textarea id="postContentInput" rows="7" required placeholder="Apna lekh, CHURCH update ya sandesh yahan vistar se likhein..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"></textarea>
+        </div>
+          <div>
+            <label for="postAuthorInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Lekhak (Author)</label>
+            <input id="postAuthorInput" type="text" placeholder="Jaise: Church Blog Team" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="postContentInput" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Post Content *</label>
+          <textarea id="postContentInput" rows="7" required placeholder="Apna lekh, church update ya sandesh yahan vistar se likhein..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeComposerModal()" class="px-5 py-2.5 rounded-xl bg-ivory text-navy text-sm font-semibold hover:bg-[#EAE2D3] transition-colors">
+            Cancel
+          </button>
+          <button type="submit" id="composerSubmitBtn" class="px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors shadow-sm">
+            Post Publish Karein
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Blog Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="settingsModalHeading">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-[#E8E0D2]">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between shrink-0">
+        <h3 id="settingsModalHeading" class="font-serif-heading text-lg font-bold">Blog Settings Edit Karein</h3>
+        <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="p-6 overflow-y-auto space-y-4">
+        <!-- Church Logo Photo Upload & Preview -->
+        <div class="p-4 rounded-2xl bg-ivory border border-[#E0D6C5]">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-3">CHURCH Logo Photo</label>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="church-logo-frame w-20 h-20 rounded-full border-2 border-gold shadow-sm shrink-0">
+              <img id="settingsLogoPreview" src="d4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png" alt="Logo Preview" class="church-logo-img w-full h-full" data-church-logo="true" onerror="handleChurchLogoError(this)" />
+              <div class="church-logo-fallback" data-church-fallback="true"></div>
+            </div>
+            <div class="flex-1 text-center sm:text-left space-y-2">
+              <p class="text-xs text-navy/70">Aap apna custom CHURCH logo photo upload kar sakte hain (automatic resize &amp; save).</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <label for="logoFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-colors">
+                  <svg class="w-3.5 h-3.5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Logo Photo Upload Karein
+                </label>
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+                <button type="button" onclick="resetChurchLogo()" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8CCB8] text-navy text-xs font-semibold hover:border-gold hover:text-gold transition-colors">
+                  Default Logo Wapas Lagayein
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="settingBloggerUrl" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Google Blogger URL</label>
+          <input id="settingBloggerUrl" type="url" placeholder="https://aapkablog.blogspot.com" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+        </div>
+        <div>
+          <label for="settingSundayTime" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Sunday Worship Timing</label>
+          <input id="settingSundayTime" type="text" placeholder="Subah 10:00 Baje" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+        </div>
+        <div>
+          <label for="settingAddress" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Address Line</label>
+          <input id="settingAddress" type="text" placeholder="Apne CHURCH ka sahi pata likhein" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+        </div>
+        <div>
+          <label for="settingEmail" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Contact Email</label>
+          <input id="settingEmail" type="email" placeholder="example@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-[#E0D6C5] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold" />
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeSettingsModal()" class="px-5 py-2.5 rounded-xl bg-ivory text-navy text-sm font-semibold hover:bg-[#EAE2D3] transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gold text-white text-sm font-semibold hover:bg-[#A17A3A] transition-colors shadow-sm">
+            Settings Save Karein
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    // Storage Keys
+    const STORAGE_POSTS_KEY = 'nwgel_budajharan_posts_v1';
+    const STORAGE_SETTINGS_KEY = 'nwgel_budajharan_settings_v1';
+    const STORAGE_PRAYERS_KEY = 'nwgel_budajharan_prayers_v1';
+    const STORAGE_LOGO_KEY = 'nwgel_budajharan_logo';
+    const DEFAULT_LOGO_SRC = 'd4fbac8b-1f75-47fe-8b12-1db60a384691-1_all_45.png';
+
+    // Detailed Inline SVG recreation of NWGEL CHURCH BUDAJHARAN facade (used if image file cannot load)
+    const CHURCH_FALLBACK_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E52A8"/>
+            <stop offset="65%" stop-color="#4A7ED4"/>
+            <stop offset="100%" stop-color="#8EB4EC"/>
+          </linearGradient>
+        </defs>
+        <!-- Bright Blue Sky -->
+        <rect width="200" height="200" fill="url(#skyGrad)"/>
+        <!-- Ground / Base -->
+        <rect x="0" y="176" width="200" height="24" fill="#B88E64"/>
+        <!-- Small thin cross on left roofline -->
+        <path d="M52 92v18M47 97h10" stroke="#2D3748" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- White Gable Tower -->
+        <polygon points="100,26 136,80 64,80" fill="#F8F6F2"/>
+        <rect x="74" y="62" width="52" height="50" fill="#F8F6F2"/>
+        <!-- Main Lower White Facade -->
+        <rect x="34" y="112" width="132" height="62" fill="#F8F6F2"/>
+        <!-- Upper Peak Cross -->
+        <rect x="97.5" y="6" width="5" height="22" fill="#B84233"/>
+        <rect x="92" y="11.5" width="16" height="4.5" fill="#B84233"/>
+        <!-- Second Cross below on Gable Wall -->
+        <rect x="97.5" y="33" width="5" height="19" fill="#B84233"/>
+        <rect x="92.5" y="38.5" width="15" height="4" fill="#B84233"/>
+        <!-- Decorative Zigzag Frieze -->
+        <path d="M74 62 L82 72 L90 62 L100 72 L110 62 L118 72 L126 62" fill="none" stroke="#B84233" stroke-width="3" stroke-linejoin="miter"/>
+        <!-- Twin Gothic Pointed Upper Windows -->
+        <path d="M84 96 L84 82 Q88 70 92 82 L92 96 Z" fill="#1652D6" stroke="#4B5563" stroke-width="1.5"/>
+        <path d="M84 82 Q88 70 92 82 Z" fill="#1E293B"/>
+        <path d="M108 96 L108 82 Q112 70 116 82 L116 96 Z" fill="#1652D6" stroke="#4B5563" stroke-width="1.5"/>
+        <path d="M108 82 Q112 70 116 82 Z" fill="#1E293B"/>
+        <!-- Upper Fluted Terracotta Columns -->
+        <g fill="#C95142" stroke="#8C2F23" stroke-width="0.6">
+          <rect x="70" y="60" width="9" height="52" rx="1"/>
+          <rect x="121" y="60" width="9" height="52" rx="1"/>
+          <rect x="68" y="57" width="13" height="5" rx="1"/>
+          <rect x="119" y="57" width="13" height="5" rx="1"/>
+        </g>
+        <!-- Wide Horizontal Cornice Beam -->
+        <rect x="26" y="109" width="148" height="7" fill="#B84233"/>
+        <rect x="30" y="116" width="140" height="3" fill="#8C2F23"/>
+        <!-- Lower Base Plinth -->
+        <rect x="30" y="170" width="140" height="7" fill="#B84233"/>
+        <!-- Four Lower Fluted Corinthian Columns -->
+        <g fill="#C95142" stroke="#8C2F23" stroke-width="0.6">
+          <rect x="34" y="118" width="9" height="53" rx="1"/>
+          <rect x="68" y="118" width="10" height="53" rx="1"/>
+          <rect x="122" y="118" width="10" height="53" rx="1"/>
+          <rect x="157" y="118" width="9" height="53" rx="1"/>
+          <rect x="32" y="117" width="13" height="5" rx="1"/>
+          <rect x="66" y="117" width="14" height="5" rx="1"/>
+          <rect x="120" y="117" width="14" height="5" rx="1"/>
+          <rect x="155" y="117" width="13" height="5" rx="1"/>
+        </g>
+        <!-- Central Double Royal-Blue Doors -->
+        <rect x="86" y="138" width="28" height="33" fill="#1342B8" stroke="#0F2E85" stroke-width="1"/>
+        <line x1="100" y1="138" x2="100" y2="171" stroke="#0D2566" stroke-width="1.2"/>
+        <!-- Door Arch with Small Cross & Teal Leaves -->
+        <path d="M84 138 Q100 122 116 138" fill="#E8E4DC" stroke="#B84233" stroke-width="1.2"/>
+        <path d="M100 127v9M96.5 130h7" stroke="#6B4423" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M92 135 Q96 130 98 135" fill="none" stroke="#C49A45" stroke-width="1.2"/>
+        <path d="M108 135 Q104 130 102 135" fill="none" stroke="#C49A45" stroke-width="1.2"/>
+        <circle cx="92" cy="133.5" r="2.2" fill="#1F7A6E"/>
+        <circle cx="108" cy="133.5" r="2.2" fill="#1F7A6E"/>
+        <!-- Left & Right Arched Side Windows -->
+        <path d="M47 160 L47 141 Q54 131 61 141 L61 160 Z" fill="#1E293B"/>
+        <path d="M139 160 L139 141 Q146 131 153 141 L153 160 Z" fill="#1E293B"/>
+        <!-- Fan Grille Lines -->
+        <g stroke="#CBD5E1" stroke-width="0.9">
+          <line x1="54" y1="136" x2="54" y2="160"/>
+          <line x1="47" y1="146" x2="61" y2="146"/>
+          <line x1="146" y1="136" x2="146" y2="160"/>
+          <line x1="139" y1="146" x2="153" y2="146"/>
+        </g>
+      </svg>
+    `;
+
+    function handleChurchLogoError(img) {
+      img.style.display = 'none';
+      const fallback = img.parentElement ? img.parentElement.querySelector('[data-church-fallback]') : null;
+      if (fallback) {
+        if (!fallback.innerHTML.trim()) {
+          fallback.innerHTML = CHURCH_FALLBACK_SVG;
+        }
+        fallback.style.display = 'block';
+      }
+    }
+
+    function applyChurchLogo(src) {
+      const targetSrc = src || DEFAULT_LOGO_SRC;
+      document.querySelectorAll('img[data-church-logo="true"]').forEach((img) => {
+        const fallback = img.parentElement ? img.parentElement.querySelector('[data-church-fallback]') : null;
+        if (fallback) fallback.style.display = 'none';
+        img.style.display = 'block';
+        img.src = targetSrc;
+      });
+    }
+
+    function resetChurchLogo() {
+      try {
+        localStorage.removeItem(STORAGE_LOGO_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      applyChurchLogo(DEFAULT_LOGO_SRC);
+      showToast('Default CHURCH logo wapas laga diya gaya hai.', 'info');
+    }
+
+    const CATEGORIES = [
+      'Sabhi',
+      'CHURCH ke Baare Mein',
+      'Sandesh',
+      'Karyakram',
+      'Sangati',
+    ];
+
+    // Visual banner palettes & subtle SVG icons per category
+    const CATEGORY_STYLES = {
+      'CHURCH ke Baare Mein': {
+        gradient: 'linear-gradient(135deg, #1E2D3D 0%, #344B63 100%)',
+        badge: 'bg-[#EAF0F6] text-navy',
+        icon: '<svg class="w-16 h-16 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M5 21V11l7-5 7 5v10"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg>',
+      },
+      'Sandesh': {
+        gradient: 'linear-gradient(135deg, #8B6528 0%, #B58B47 100%)',
+        badge: 'bg-gold-soft text-[#7C5A21]',
+        icon: '<svg class="w-16 h-16 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      },
+      'Karyakram': {
+        gradient: 'linear-gradient(135deg, #2D4A43 0%, #466B61 100%)',
+        badge: 'bg-[#E6EFEA] text-[#28423B]',
+        icon: '<svg class="w-16 h-16 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      },
+      'Sangati': {
+        gradient: 'linear-gradient(135deg, #5C3D3E 0%, #86595B 100%)',
+        badge: 'bg-[#F5EBEB] text-[#5C3D3E]',
+        icon: '<svg class="w-16 h-16 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      },
+    };
+
+    // Starter Sample Posts (editable templates)
+    const DEFAULT_POSTS = [
+      {
+        id: 'sample-1',
+        title: 'NWGEL CHURCH BUDAJHARAN ka Parichay',
+        category: 'CHURCH ke Baare Mein',
+        author: 'CHURCH Blog Team',
+        date: '20 Dec 2026',
+        isSample: true,
+        content:
+          'NWGEL CHURCH BUDAJHARAN ke is digital blog par aap sabhi ka hardik swagat hai.\n\nYeh post ek sample template ke roop mein diya gaya hai. CHURCH ke sadasya aur blog admin yahan apne sthaniya itihaas (local history), CHURCH ki visheshtaon, shuruati yaadon aur aane wale vishwas-yatra ke baare mein vistar se likh sakte hain.\n\nAap is post ko "Edit Karein" button se kabhi bhi update kar sakte hain ya apne Google Blogger par pehle se likhe hue lekh yahan paste karke share kar sakte hain.',
+      },
+      {
+        id: 'sample-2',
+        title: 'Prarthana ka Mahatva aur Dainik Jeevan',
+        category: 'Sandesh',
+        author: 'Devotional Desk',
+        date: '22 Dec 2026',
+        isSample: true,
+        content:
+          'Prarthana sirf shabdon ka mel nahi, balki Ishwar ke saath hamare dil ka seedha sambandh hai. Vyast dainik jeevan mein jab hum kuch pal shanti se baithkar prarthana karte hain, to humein nayi ummeed, shanti aur sahi disha milti hai.\n\nChaahe sukh ka samay ho ya chunauti bhare din, ek chhota sa aabhar aur vishwas bhari prarthana pure parivar ko ekta aur sahas pradan karti hai. Aaiye hum sab ek dusre ke liye prarthana karte rahein.',
+      },
+      {
+        id: 'sample-3',
+        title: 'Christmas aur Navvarsh Karyakram ki Taiyariyan',
+        category: 'Karyakram',
+        author: 'Karyakram Samiti',
+        date: '25 Dec 2026',
+        isSample: true,
+        content:
+          'December ka mahina anand, prem aur dhanyawad ka sandesh lekar aata hai. Christmas aur aane wale Navvarsh ke avsar par hamare parivar aur sangati mein vishesh aradhana, geet aur milan karyakramon ki taiyariyan chal rahi hain.\n\nSahi samay, sthan aur vishesh karyakram ki suchna aap "Edit Karein" button se ya "Naya Post Likhein" ke zariye yahan turant update kar sakte hain.',
+      },
+      {
+        id: 'sample-4',
+        title: 'Yuva aur Mahila Sangati ki Baithak',
+        category: 'Sangati',
+        author: 'Sangati Coordinator',
+        date: '26 Dec 2026',
+        isSample: true,
+        content:
+          'Kisi bhi CHURCH ki majbooti uski sangati aur sahyog mein hoti hai. Yuva aur mahila sangati ki baithakein vichar-vimarsh, prarthana aur samajik seva ke naye prayason ko aage badhati hain.\n\nIs sample post mein aap apni agli baithak ka agenda, prathmiktaon aur seva yojanaon ka vivaran aasani se jod sakte hain.',
+      },
+    ];
+
+    // State
+    let posts = [];
+    let settings = {
+      bloggerUrl: '',
+      sundayTime: 'Subah 10:00 Baje',
+      address: '',
+      email: '',
+    };
+    let prayers = [];
+    let activeCategory = 'Sabhi';
+    let searchQuery = '';
+    let activeReaderPostId = null;
+
+    // Safe localStorage helpers
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore quota errors gracefully
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bgClass =
+        type === 'error'
+          ? 'bg-red-700 text-white'
+          : type === 'info'
+          ? 'bg-navy text-white border border-gold/40'
+          : 'bg-navy text-white border border-gold/60';
+      el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 ${bgClass}`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-gold-light shrink-0"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatTodayDate() {
+      const d = new Date();
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    // Render Category Filter Chips
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        const classes = isActive
+          ? 'bg-navy text-white border-navy shadow-sm'
+          : 'bg-ivory text-navy/80 border-[#E0D6C5] hover:border-gold hover:text-navy';
+        return `<button type="button" onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${classes}">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryChips();
+      renderPosts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Sabhi';
+      searchQuery = '';
+      document.getElementById('blogSearchInput').value = '';
+      renderCategoryChips();
+      renderPosts();
+    }
+
+    // Render Blog Posts Grid
+    function renderPosts() {
+      const grid = document.getElementById('blogGrid');
+      const emptyState = document.getElementById('emptyBlogState');
+      const countBadge = document.getElementById('postCountBadge');
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = posts.filter((p) => {
+        const matchesCat = activeCategory === 'Sabhi' || p.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.content.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Post' : 'Posts'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((post) => {
+          const style = CATEGORY_STYLES[post.category] || CATEGORY_STYLES['CHURCH ke Baare Mein'];
+          const excerpt = post.content.replace(/\n+/g, ' ').slice(0, 150) + (post.content.length > 150 ? '...' : '');
+          return `
+            <article class="bg-white rounded-2xl overflow-hidden border border-[#E8E0D2] shadow-sm hover:shadow-md hover:border-gold/50 transition-all flex flex-col group">
+              <!-- Decorative SVG/CSS Header Banner -->
+              <div class="h-32 sm:h-36 relative p-5 flex items-end justify-between cursor-pointer overflow-hidden" style="background: ${style.gradient}" onclick="openReaderModal('${post.id}')">
+                <div class="absolute right-3 top-2 transform group-hover:scale-105 transition-transform duration-300 pointer-events-none">
+                  ${style.icon}
+                </div>
+                <div class="relative z-10 flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                    ${escapeHtml(post.category)}
+                  </span>
+                  ${post.isSample ? '<span class="px-2.5 py-0.5 rounded-full bg-gold text-white text-[10px] font-bold uppercase tracking-wider">Sample</span>' : ''}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 flex-1 flex flex-col">
+                <div class="flex items-center gap-2 text-xs text-navy/55 mb-2.5">
+                  <span>${escapeHtml(post.date)}</span>
+                  <span>&bull;</span>
+                  <span>${escapeHtml(post.author || 'CHURCH Blog Team')}</span>
+                </div>
+
+                <h3 class="font-serif-heading text-xl font-bold text-navy group-hover:text-gold transition-colors leading-snug mb-2.5 cursor-pointer" onclick="openReaderModal('${post.id}')">
+                  ${escapeHtml(post.title)}
+                </h3>
+
+                <p class="text-sm text-navy/75 leading-relaxed line-clamp-3 mb-5 flex-1">
+                  ${escapeHtml(excerpt)}
+                </p>
+
+                <div class="pt-4 border-t border-[#F0EAE0] flex items-center justify-between">
+                  <button type="button" onclick="openReaderModal('${post.id}')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold transition-colors">
+                    Poora Padhein
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                  <button type="button" onclick="openEditPostModal('${post.id}')" class="text-xs font-medium text-navy/55 hover:text-navy px-2.5 py-1 rounded-lg hover:bg-ivory transition-colors">
+                    Edit
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Reader Modal
+    function openReaderModal(postId) {
+      const post = posts.find((p) => p.id === postId);
+      if (!post) return;
+      activeReaderPostId = post.id;
+
+      const style = CATEGORY_STYLES[post.category] || CATEGORY_STYLES['CHURCH ke Baare Mein'];
+      document.getElementById('readerBanner').style.background = style.gradient;
+      document.getElementById('readerCategory').textContent = post.category;
+      const badge = document.getElementById('readerTemplateBadge');
+      if (post.isSample) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+
+      document.getElementById('readerTitle').textContent = post.title;
+      document.getElementById('readerDate').textContent = post.date;
+      document.getElementById('readerAuthor').textContent = post.author || 'CHURCH Blog Team';
+      document.getElementById('readerContent').textContent = post.content;
+
+      document.getElementById('readerEditBtn').onclick = () => {
+        closeReaderModal();
+        openEditPostModal(post.id);
+      };
+      document.getElementById('readerDeleteBtn').onclick = () => deletePost(post.id);
+
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReaderModal() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeReaderPostId = null;
+    }
+
+    // Composer Modal (Create / Edit)
+    function openComposerModal() {
+      document.getElementById('editPostId').value = '';
+      document.getElementById('postTitleInput').value = '';
+      document.getElementById('postCategoryInput').value = 'CHURCH ke Baare Mein';
+      document.getElementById('postAuthorInput').value = 'CHURCH Blog Team';
+      document.getElementById('postContentInput').value = '';
+      document.getElementById('composerModalHeading').textContent = 'Naya Blog Post Likhein';
+      document.getElementById('composerSubmitBtn').textContent = 'Post Publish Karein';
+      document.getElementById('composerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openEditPostModal(postId) {
+      const post = posts.find((p) => p.id === postId);
+      if (!post) return;
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postTitleInput').value = post.title;
+      document.getElementById('postCategoryInput').value = post.category;
+      document.getElementById('postAuthorInput').value = post.author || '';
+      document.getElementById('postContentInput').value = post.content;
+      document.getElementById('composerModalHeading').textContent = 'Blog Post Edit Karein';
+      document.getElementById('composerSubmitBtn').textContent = 'Badlav Save Karein';
+      document.getElementById('composerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeComposerModal() {
+      document.getElementById('composerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function deletePost(postId) {
+      posts = posts.filter((p) => p.id !== postId);
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      closeReaderModal();
+      renderPosts();
+      showToast('Post hata diya gaya hai.', 'info');
+    }
+
+    // Settings Modal
+    function applySettingsToUI() {
+      document.getElementById('scheduleSundayTime').textContent = settings.sundayTime || 'Subah 10:00 Baje';
+      document.getElementById('infoAddress').textContent = settings.address || 'Settings se apna address jodein';
+      document.getElementById('infoEmail').textContent = settings.email || 'Settings se email jodein';
+      document.getElementById('infoBloggerUrl').textContent = settings.bloggerUrl || 'Abhi add nahi kiya gaya';
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingBloggerUrl').value = settings.bloggerUrl || '';
+      document.getElementById('settingSundayTime').value = settings.sundayTime || '';
+      document.getElementById('settingAddress').value = settings.address || '';
+      document.getElementById('settingEmail').value = settings.email || '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openBloggerBlog() {
+      if (settings.bloggerUrl && settings.bloggerUrl.trim()) {
+        window.open(settings.bloggerUrl.trim(), '_blank', 'noopener,noreferrer');
+      } else {
+        openSettingsModal();
+        showToast('Pehle apna Google Blogger URL yahan save karein.', 'info');
+      }
+    }
+
+    // Prayer Requests
+    function renderPrayerHistory() {
+      const wrapper = document.getElementById('prayerHistoryWrapper');
+      const list = document.getElementById('prayerHistoryList');
+      if (prayers.length === 0) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+      wrapper.classList.remove('hidden');
+      list.innerHTML = prayers
+        .map(
+          (item) => `
+          <div class="p-3 rounded-xl bg-ivory border border-[#E8E0D2] text-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-semibold text-navy">${escapeHtml(item.name)}</span>
+              <span class="text-[11px] text-navy/50">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="text-navy/75 text-xs leading-relaxed">${escapeHtml(item.message)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function clearPrayerHistory() {
+      prayers = [];
+      saveToStorage(STORAGE_PRAYERS_KEY, prayers);
+      renderPrayerHistory();
+      showToast('Local prarthana suchi saaf kar di gayi.', 'info');
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Event Listeners
+    document.getElementById('blogSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPosts();
+    });
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editPostId').value;
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const author = document.getElementById('postAuthorInput').value.trim() || 'CHURCH Blog Team';
+      const content = document.getElementById('postContentInput').value.trim();
+
+      if (!title || !content) return;
+
+      if (editId) {
+        posts = posts.map((p) =>
+          p.id === editId ? { ...p, title, category, author, content, isSample: false } : p
+        );
+        showToast('Blog post safaltapurvak update ho gaya!');
+      } else {
+        const newPost = {
+          id: 'post-' + Date.now(),
+          title,
+          category,
+          author,
+          date: formatTodayDate(),
+          content,
+          isSample: false,
+        };
+        posts.unshift(newPost);
+        showToast('Naya blog post publish ho gaya!');
+      }
+
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      closeComposerModal();
+      renderPosts();
+    });
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      settings = {
+        bloggerUrl: document.getElementById('settingBloggerUrl').value.trim(),
+        sundayTime: document.getElementById('settingSundayTime').value.trim() || 'Subah 10:00 Baje',
+        address: document.getElementById('settingAddress').value.trim(),
+        email: document.getElementById('settingEmail').value.trim(),
+      };
+      saveToStorage(STORAGE_SETTINGS_KEY, settings);
+      applySettingsToUI();
+      closeSettingsModal();
+      showToast('Blog settings save ho gayi hain.');
+    });
+
+    // Custom Church Logo Upload Handler (resizes via canvas up to 600px width)
+    document.getElementById('logoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Kripya sirf image file select karein.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 600;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+            try {
+              localStorage.setItem(STORAGE_LOGO_KEY, dataUrl);
+              applyChurchLogo(dataUrl);
+              showToast('Naya CHURCH logo upload aur save ho gaya hai!');
+            } catch {
+              applyChurchLogo(dataUrl);
+              showToast('Logo preview update ho gaya, lekin browser storage full hai.', 'error');
+            }
+          } catch {
+            showToast('Image process karne mein samasya aayi.', 'error');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('prayerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('prayerName').value.trim();
+      const contact = document.getElementById('prayerContact').value.trim();
+      const message = document.getElementById('prayerMessage').value.trim();
+      if (!name || !message) return;
+
+      prayers.unshift({
+        name,
+        contact,
+        message,
+        date: formatTodayDate(),
+      });
+      saveToStorage(STORAGE_PRAYERS_KEY, prayers);
+      document.getElementById('prayerForm').reset();
+      renderPrayerHistory();
+      showToast('Aapka prarthana nivedan prapt hua. Dhanyawad!');
+    });
+
+    // Close modals on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReaderModal();
+        closeComposerModal();
+        closeSettingsModal();
+      }
+    });
+
+    ['readerModal', 'composerModal', 'settingsModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'readerModal') closeReaderModal();
+          if (id === 'composerModal') closeComposerModal();
+          if (id === 'settingsModal') closeSettingsModal();
+        }
+      });
+    });
+
+    // Initialize App
+    function init() {
+      posts = loadFromStorage(STORAGE_POSTS_KEY, DEFAULT_POSTS);
+      if (!Array.isArray(posts) || posts.length === 0) {
+        posts = DEFAULT_POSTS;
+      } else {
+        // Migrate previously saved "Church" casing to "CHURCH"
+        let migrated = false;
+        posts = posts.map((p) => {
+          const updated = { ...p };
+          if (typeof updated.title === 'string' && /church/i.test(updated.title) && updated.title.includes('Church')) {
+            updated.title = updated.title.replace(/NWGEL Church Budajharan/gi, 'NWGEL CHURCH BUDAJHARAN').replace(/Church/g, 'CHURCH');
+            migrated = true;
+          }
+          if (updated.category === 'Church ke Baare Mein') {
+            updated.category = 'CHURCH ke Baare Mein';
+            migrated = true;
+          }
+          if (updated.author === 'Church Blog Team') {
+            updated.author = 'CHURCH Blog Team';
+            migrated = true;
+          }
+          if (typeof updated.content === 'string' && /NWGEL Church Budajharan/i.test(updated.content)) {
+            updated.content = updated.content.replace(/NWGEL Church Budajharan/gi, 'NWGEL CHURCH BUDAJHARAN').replace(/\bChurch\b/g, 'CHURCH').replace(/\bchurch\b/g, 'CHURCH');
+            migrated = true;
+          }
+          return updated;
+        });
+        if (migrated) saveToStorage(STORAGE_POSTS_KEY, posts);
+      }
+      settings = loadFromStorage(STORAGE_SETTINGS_KEY, settings);
+      prayers = loadFromStorage(STORAGE_PRAYERS_KEY, []);
+
+      let savedLogo = null;
+      try {
+        savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+      } catch {
+        savedLogo = null;
+      }
+      applyChurchLogo(savedLogo || DEFAULT_LOGO_SRC);
+
+      renderCategoryChips();
+      renderPosts();
+      applySettingsToUI();
+      renderPrayerHistory();
+    }
+
+    init();
+  </script>
+</body>
+</html>
